@@ -12,6 +12,9 @@ https://www.openalpr.com/software/carcheck
 https://app.platerecognizer.com/
 ---
 
+## Como utilizar este módulo
+Para utilizar este módulo, tem de iniciar sessão na sua conta CarCheck ou utilizar a sua conta Plate Recognizer.
 
-
+https://www.openalpr.com/software/carcheck
+https://app.platerecognizer.com/
 

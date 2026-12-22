@@ -34,9 +34,14 @@ if cur_path not in sys.path:
 
 from licensePlateRecognitionObj import LicensePlateRecognitionObj
 from plateRecognitionObj import PlateRecognitionObj
+from requestsTimeouts import DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT, to_seconds
 
 global plateRecognition_I
 global licensePlateRecognition_I
+
+GetParams = GetParams # type: ignore
+SetVar = SetVar # type: ignore
+PrintException = PrintException # type: ignore
 
 module = GetParams("module")
 
@@ -60,8 +65,11 @@ try:
 
         pathToLicense = GetParams("pathToLicense")
         country = GetParams("country")
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_READ_TIMEOUT))
 
-        resultRecognition = licensePlateRecognition_I.licensePlateData(pathToLicense, country)
+        resultRecognition = licensePlateRecognition_I.licensePlateData(pathToLicense, country, timeout=timeout)
 
         whereToStore = GetParams("whereToStore")
         SetVar(whereToStore, resultRecognition)
@@ -71,10 +79,13 @@ try:
         apiToken = GetParams("apiToken")
         pathToFile = GetParams("pathToFile")
         nameToUpload = GetParams("nameToUpload")
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+        timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_READ_TIMEOUT))
 
         plateRecognition_I = PlateRecognitionObj(apiToken)
 
-        resultRecognition = plateRecognition_I.sendLicensePlate(pathToFile, nameToUpload)
+        resultRecognition = plateRecognition_I.sendLicensePlate(pathToFile, nameToUpload, timeout=timeout)
 
         whereToStore = GetParams("whereToStore")
         SetVar(whereToStore, resultRecognition)

@@ -4,19 +4,16 @@
 
 # License Plate Recognition
   
-Recognize license plate and obtains its data.  
+Recognizes license plates and obtains vehicle data.  
+
+*Read this in other languages: [English](README.md), [Português](README.pr.md), [Español](README.es.md)*
 
 ## How to install this module
   
-__Download__ and __install__ the content in 'modules' folder in Rocketbot path  
+To install the module in Rocketbot Studio, it can be done in two ways:
+1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
 
-
-## How to use this module
-In order to use this module, you have to connect to your CarCheck account or use your Plate 
-Recognizer account.
-
-https://www.openalpr.com/software/carcheck
-https://app.platerecognizer.com/
 
 ## Overview
 
@@ -45,5 +42,5 @@ Upload an image to analyze in Plate Recognizer
 - [**requests**](https://pypi.org/project/requests/)
 ### License
   
-![MIT](https://camo.githubusercontent.com/107590fac8cbd65071396bb4d04040f76cde5bde/687474703a2f2f696d672e736869656c64732e696f2f3a6c6963656e73652d6d69742d626c75652e7376673f7374796c653d666c61742d737175617265)  
-[MIT](http://opensource.org/licenses/mit-license.ph)
+![MIT](https://img.shields.io/github/license/instaloader/instaloader.svg)  
+[MIT](https://opensource.org/license/mit)
