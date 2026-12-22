@@ -4,48 +4,52 @@
 
 # License Plate Recognition
   
-Analiza patentes y obtiene los datos de vehículo.  
+Recognizes license plates and obtains vehicle data.  
+
+*Read this in other languages: [English](Manual_LicensePlateRecognition.md), [Português](Manual_LicensePlateRecognition.pr.md), [Español](Manual_LicensePlateRecognition.es.md)*
   
 ![banner](imgs/Banner_LicensePlateRecognition.png)
-## Como instalar este módulo
+## How to install this module
   
-__Descarga__ e __instala__ el contenido en la carpeta 'modules' en la ruta de rocketbot.  
+To install the module in Rocketbot Studio, it can be done in two ways:
+1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
 
-
-
-
-## Como usar este módulo
-Para usar este módulo, tienes que conectarte a tu cuenta de CarCheck o usar tu cuenta de 
-Plate Recognizer.
+## How to use this module
+In order to use this module, you have to connect to your CarCheck account or use your Plate Recognizer account.
 
 https://www.openalpr.com/software/carcheck
 https://app.platerecognizer.com/
 
-## Descripción de los comandos
+## Description of the commands
 
-### Conectar a CarCheck
+### Connect to CarCheck
   
-Conecta a CarCheck para interactuar con la API.
-|Parámetros|Descripción|ejemplo|
+Connects to CarCheck to be able to interact with API.
+|Parameters|Description|example|
 | --- | --- | --- |
-|secretKey|Secret Key de la API obtenida en la página.|sk_72bd683k3e20rs2eb4b5e7c4|
-|Asignar resultado a variable|Variable donde asignar el resultado.|Variable|
+|secretKey|Secret Key of the API obtain from the webpage.|sk_72bd683k3e20rs2eb4b5e7c4|
+|Assign result to variable|Variable where to store the result.|Variable|
 
-### CarCheck | Subir imagen para analizar
+### CarCheck | Upload image to analyze
   
-Sube una imagen para analizar la patente y obtener los datos del vehiculo desde CarCheck.
-|Parámetros|Descripción|ejemplo|
+Upload an image of a license plate to analyze and get the data from CarCheck
+|Parameters|Description|example|
 | --- | --- | --- |
-|Pais|Siglas del país que se desea consultar.|br, us, eu, etc. (uno solo a la vez).|
-|Ruta donde está la imagen de la patente|Ruta a la imagen de la cual se requiere analizar.|C:/Usuario/Documentos|
-|Asignar resultado a variable|Variable donde asignar el resultado.|Variable|
+|Country|Acronym/abbreviation of the country you want to consult in.|br, us, eu, etc. (one at a time).|
+|Path to license plate image|Path to the image that you want to analize.|C:/User/Documents|
+|Connection timeout (sec)|Maximum seconds to establish the connection with CarCheck. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
+|Assign result to variable|Variable where to store the result.|Variable|
 
-### Plate Recognizer | Subir imagen para analizar
+### Plate Recognizer | Upload image to analyze
   
-Subir una imagen para analizar en Plate Recognizer
-|Parámetros|Descripción|ejemplo|
+Upload an image to analyze in Plate Recognizer
+|Parameters|Description|example|
 | --- | --- | --- |
-|Token|Token de la API asignado a la cuenta.|3a0effff73919f898b69ac65a32dc12347769564|
-|Nombre con el cual subir|Nombre con el cual sera agregado al nombre en el panel de Plate Recognizer.|nombre.jpg|
-|Seleccionar un archivo|Ruta al archivo que se desea analizar.|C:/Usuario/Documentos|
-|Asignar resultado a variable|Token de la API asignado a la cuenta.|Variable|
+|Token|Token of the API assigned to your account.|3a0effff73919f898b69ac65a32dc12347769564|
+|Name to upload with|Name to append to the finished upload to Plate Recognizer.|name.jpg|
+|Select a file|Path to the image you want to analize.|C:/User/Documents|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Plate Recognizer. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 300 (5 min). If exceeded, the command raises an error.|300|
+|Assign result to variable|Token of the API assigned to your account.|Variable|

@@ -1,11 +1,10 @@
-import requests
-
+from requestsTimeouts import DEFAULT_TIMEOUT, request, POST
 class PlateRecognitionObj:
 
     def __init__(self, token):
         self.token = token
 
-    def sendLicensePlate(self, pathToFile, nameToUpload):
+    def sendLicensePlate(self, pathToFile, nameToUpload, timeout = DEFAULT_TIMEOUT):
         
         headers = {
             "Authorization": f"Token {self.token}",
@@ -20,6 +19,7 @@ class PlateRecognitionObj:
             "mmc" : True
         }
 
-        response = requests.post("https://api.platerecognizer.com/v1/plate-reader", headers=headers, files=files, params=params)
+        url = "https://api.platerecognizer.com/v1/plate-reader"
+        response = request(POST, url=url, timeout=timeout, service_name="Plate Recognizer", headers=headers, files=files, params=params)
 
         return response.json()
